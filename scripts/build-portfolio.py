@@ -123,6 +123,14 @@ for p in profile["projects"]:
 shots.append("];\n")
 open(os.path.join(ROOT, "shots.js"), "w", encoding="utf-8").write("\n".join(shots))
 
+# ── favicon: Hashib's portrait (assets/hashib/avatar.jpg, resized) ──────
+shell = re.sub(r'<link rel="icon" type="image/png" sizes="32x32" href="[^"]*" />',
+               '<link rel="icon" type="image/png" sizes="32x32" href="assets/hashib/favicon-32.png" />', shell, count=1)
+shell = re.sub(r'<link rel="icon" type="image/png" sizes="16x16" href="[^"]*" />',
+               '<link rel="icon" type="image/png" sizes="192x192" href="assets/hashib/favicon-192.png" />', shell, count=1)
+shell = re.sub(r'<link rel="apple-touch-icon" sizes="180x180" href="[^"]*" />',
+               '<link rel="apple-touch-icon" sizes="180x180" href="assets/hashib/apple-touch-icon.png" />', shell, count=1)
+
 # ── leftover meta strings (multiline tags the regexes above miss) ───────
 shell = shell.replace('content="Batuhan Karasakal® 2024-2026"', f'content="{html.escape(title_text, quote=True)}"')
 shell = shell.replace('content="Batuhan Karasakal, a designer and prototyper currently building agentic help desk at Ravenna AI."',
