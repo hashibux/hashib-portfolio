@@ -5,6 +5,17 @@ numbered TOC, hero, project sections, and the tabs
 **Projects / Feed / Reads / Thoughts / Cases / Skills / Lab / Curation**.
 Content comes from https://hashib.framer.website/.
 
+## Live + repo
+
+- Live: https://hashibux.github.io/ (GitHub Pages, served from the root)
+- Source: https://github.com/hashibux/hashib-portfolio (mirror:
+  https://github.com/hashibux/hashibux.github.io — the Pages source repo;
+  push `main` to both remotes, or just to `pages`, to update the live site)
+
+Note: on static hosting there is no `/api/project-likes` server, so like
+buttons show counts but votes are not persisted. Locally via `server.mjs`
+they work fully.
+
 ## Run
 
 ```sh
