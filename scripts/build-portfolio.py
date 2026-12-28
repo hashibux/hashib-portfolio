@@ -141,5 +141,18 @@ shell = shell.replace('content="https://itsbatu.com/"', 'content="https://hashib
 shell = shell.replace('content="https://itsbatu.com/assets/og-image.png?v=1"',
                       'content="https://hashib.framer.website/assets/hashib/projects/machinery-crm.jpg"')
 
+# ── dark mode: inline init (no flash) + theme.css/js ────────────────────
+init = ("<script>try{var t=localStorage.getItem('theme');"
+        "document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}"
+        "catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}</script>")
+if "localStorage.getItem('theme')" not in shell:
+    shell = shell.replace('<link rel="stylesheet" href="styles.css', init + '<link rel="stylesheet" href="styles.css', 1)
+if 'href="theme.css' not in shell:
+    shell = shell.replace('<link rel="stylesheet" href="lab/lab.css?v=9" />',
+                          '<link rel="stylesheet" href="lab/lab.css?v=9" />\n    <link rel="stylesheet" href="theme.css?v=1" />', 1)
+if 'src="theme.js' not in shell:
+    shell = shell.replace('<script src="likes.js?v=1"></script>',
+                          '<script src="theme.js?v=1" defer></script><script src="likes.js?v=1"></script>', 1)
+
 open(os.path.join(C, "shell.html"), "w", encoding="utf-8").write(shell)
 print(f"shell rebuilt: {len(profile['projects'])} projects; shots.js: {sum(len(p['images']) for p in profile['projects'])} shots")

@@ -159,18 +159,18 @@ ESSAY_HEAD = (
     '<meta property="og:image" content="https://itsbatu.com/{image}">'
     '<link rel="icon" href="{prefix}assets/favicons/favicon-32.png?v=5">'
     '{preload}'
-    '<link rel="stylesheet" href="{prefix}styles.css">'
+    '<script>try{var t=localStorage.getItem(\'theme\');document.documentElement.dataset.theme=t||(matchMedia(\'(prefers-color-scheme: dark)\').matches?\'dark\':\'light\');}catch(e){document.documentElement.dataset.theme=matchMedia(\'(prefers-color-scheme: dark)\').matches?\'dark\':\'light\';}</script><link rel="stylesheet" href="{prefix}styles.css">'
     '<link rel="stylesheet" href="{prefix}reads/reads.css?v=975229d0">'
-    '<link rel="stylesheet" href="{prefix}cases/cases.css?v=975229d0">{extra_css}</head>'
+    '<link rel="stylesheet" href="{prefix}cases/cases.css?v=975229d0"><link rel="stylesheet" href="{prefix}theme.css?v=1">{extra_css}</head>'
 )
 ESSAY_TAIL = (
     '<script src="/site-menu.js?v=b58b7363" defer></script>'
-    '<script src="/likes.js?v=1" defer></script></body></html>'
+    '<script src="/theme.js?v=1" defer></script><script src="/likes.js?v=1" defer></script></body></html>'
 )
 for r in reads:
     slug = r["slug"]
     desc = html.escape(r["subtitle"], quote=True)
-    title = html.escape(f'{r["title"]} · Batuhan Karasakal')
+    title = html.escape(f'{r["title"]} · Hashib')
     head = ESSAY_HEAD.format(
         title=title, desc=desc, image=f"reads/{slug}-cover.jpg", prefix="../../",
         preload='<link rel="preload" href="../../assets/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>',
@@ -189,7 +189,7 @@ for r in reads:
 
 for l in load("lab.json"):
     slug = l["slug"]
-    title = html.escape(f'{l["title"]} · Batuhan Karasakal')
+    title = html.escape(f'{l["title"]} · Hashib')
     desc = html.escape(l["description"], quote=True)
     head = ESSAY_HEAD.format(
         title=title, desc=desc, image=f"lab/{slug}/cover.jpg", prefix="../../",

@@ -1,0 +1,159 @@
+/* Dark mode: same layout, type and spacing as light — only the palette
+   flips to a warm near-black. Loaded last so these rules win over the
+   theme stylesheets; every rule is scoped under html[data-theme="dark"]
+   (and light vars are pinned so an OS-dark visitor who chose light
+   still gets light). The toggle itself is styled for both themes. */
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --feed-bg: #fafafa;
+  --feed-fg: #0a0a0a;
+  --shot-bg: #f1f1f3;
+  --shot-border: rgba(10, 10, 10, 0.06);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --feed-bg: #0e0f10;
+  --feed-fg: #f0f0f1;
+  --shot-bg: #1b1c1e;
+  --shot-border: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] body {
+  background: #101112;
+  color: #d8d8db;
+}
+
+html[data-theme="dark"] .hero-name,
+html[data-theme="dark"] .project-header h2,
+html[data-theme="dark"] .project-meta {
+  color: #f4f4f5;
+}
+
+html[data-theme="dark"] .hero-updated {
+  color: #9c9ca3;
+}
+
+html[data-theme="dark"] .hero-bio {
+  color: #cfcfd4;
+}
+
+html[data-theme="dark"] .hero-u {
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+html[data-theme="dark"] .hero-cta {
+  background: #ececee;
+  color: #141517;
+}
+
+html[data-theme="dark"] .hero-icon img {
+  filter: invert(1);
+  opacity: 0.85;
+}
+
+/* tabs: same pill geometry, lit instead of shaded */
+html[data-theme="dark"] .site-tabs a {
+  color: #83838b;
+}
+
+html[data-theme="dark"] .site-tabs a:hover,
+html[data-theme="dark"] .site-tabs a[aria-current] {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .site-tabs-pill {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* cards in the tab panels */
+html[data-theme="dark"] .reads-panel .row,
+html[data-theme="dark"] .take,
+html[data-theme="dark"] .skill-card,
+html[data-theme="dark"] .curation-card,
+html[data-theme="dark"] .cases-panel .row {
+  background: #1a1b1d;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #ececee;
+}
+
+html[data-theme="dark"] .reads-panel .row h2 {
+  color: #f0f0f1;
+}
+
+html[data-theme="dark"] .reads-panel .row p,
+html[data-theme="dark"] .takes-empty {
+  color: #9c9ca3;
+}
+
+html[data-theme="dark"] .reads-panel .thumb,
+html[data-theme="dark"] .skills-panel .skill-cover,
+html[data-theme="dark"] .take-avatar,
+html[data-theme="dark"] .take-media a,
+html[data-theme="dark"] .lab-embed {
+  background: #232427;
+}
+
+html[data-theme="dark"] .feed-filter-button.is-active {
+  background: #ececee;
+  color: #141517;
+}
+
+/* detail pages (skills / reads / lab articles) */
+html[data-theme="dark"] .case,
+html[data-theme="dark"] .prose {
+  color: #d8d8db;
+}
+
+html[data-theme="dark"] .skill-doc {
+  background: #17181a;
+}
+
+/* ── the toggle ─────────────────────────────────────────────────────── */
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1200;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.72);
+  color: #424346;
+  box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.06);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #fe9600;
+  outline-offset: 3px;
+}
+
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: rgba(38, 39, 42, 0.72);
+  color: #ececee;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+  .theme-toggle:hover { transform: none; }
+}

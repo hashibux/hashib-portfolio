@@ -25,9 +25,10 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/hashib/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/hashib/apple-touch-icon.png" />
     <link rel="preload" href="assets/fonts/stk-bureau/STKBureauSerif-Book-Trial.otf" as="font" type="font/otf" crossorigin />
-    <link rel="stylesheet" href="styles.css?v=site-menu-2" />
+    <script>try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}</script><link rel="stylesheet" href="styles.css?v=site-menu-2" />
     <link rel="stylesheet" href="feed.css?v=129" />
     <link rel="stylesheet" href="lab/lab.css?v=9" />
+    <link rel="stylesheet" href="theme.css?v=1" />
   </head>
   <body data-tab="reads">
     <nav class="project-toc lsb" aria-label="Project table of contents">
@@ -217,6 +218,6 @@
     <script src="lab.js?v=10"></script>
     <script src="hero.js?v=5"></script>
     <script src="app.js?v=projects-2"></script>
-    <script src="likes.js?v=1"></script>
+    <script src="theme.js?v=1" defer></script><script src="likes.js?v=1"></script>
 </body>
 </html>
