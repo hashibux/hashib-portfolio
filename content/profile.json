@@ -1,0 +1,56 @@
+{
+  "name": "Hashib",
+  "role": "Product Designer",
+  "tagline": "Visual Storyteller",
+  "location": "Dhaka, BD",
+  "availability": "Available for work",
+  "email": "hashibulhossain39@gmail.com",
+  "resume": "https://docs.google.com/document/d/1TeL5jRA9k8obZQyujIvVdKGv0XNK5IqUE0IlyCjjjhM/edit?usp=sharing",
+  "avatar": "assets/hashib/avatar.jpg",
+  "bio": [
+    "Hey there, I'm Hashib — a Product Designer and Visual Storyteller based in Dhaka, BD.",
+    "Product designer with 2+ years of experience crafting scalable digital products, AI-powered experiences, and human-centered stories through design, systems, and visual storytelling.",
+    "Over the years, I've contributed to scalable experiences across SaaS, e-commerce, CRM, AI, and omnichannel ecosystems — from building design systems to crafting customer-facing journeys.",
+    "2+ years of experience · 20+ projects delivered · 5+ domains explored (AI, SaaS, fintech, healthtech, retailtech). Have an idea worth building? Start a conversation."
+  ],
+  "projects": [
+    {
+      "slug": "machinery-crm",
+      "title": "Industry Machinery CRM",
+      "categories": "Foodtech · Ordering · Commerce",
+      "link": "https://www.behance.net/gallery/251160695/Machinery-Sales-CRM-Case-Study",
+      "images": [
+        { "src": "assets/hashib/projects/machinery-crm.jpg", "width": 1160, "height": 1040, "alt": "Industry Machinery CRM project image." },
+        { "src": "assets/hashib/projects/crm-screens-1.png", "width": 2400, "height": 1352, "alt": "Machinery CRM dashboard screens." },
+        { "src": "assets/hashib/projects/crm-screens-2.png", "width": 2400, "height": 1352, "alt": "Machinery CRM dashboard screens, second view." }
+      ]
+    },
+    {
+      "slug": "foodpanda-ai",
+      "title": "Foodpanda AI",
+      "categories": "Design System · Scalable UI · Infrastructure",
+      "link": "https://www.behance.net/gallery/240299395/Foodpanda-AI-Powered-Food-Order-Case-Study",
+      "images": [
+        { "src": "assets/hashib/projects/foodpanda-ai.jpg", "width": 1160, "height": 1228, "alt": "Foodpanda AI project image." }
+      ]
+    },
+    {
+      "slug": "framewave",
+      "title": "Faceless Video Creator Platform",
+      "categories": "B2B SaaS · Recommerce · Enterprise UX",
+      "link": "https://www.behance.net/gallery/237272545/FrameWave-AI-Video-SaaS-UIUX-Case-Study",
+      "images": [
+        { "src": "assets/hashib/projects/framewave.jpg", "width": 1160, "height": 1228, "alt": "Faceless Video Creator Platform (FrameWave) project image." }
+      ]
+    },
+    {
+      "slug": "healthtech",
+      "title": "Health-tech platform",
+      "categories": "Healthcare · SaaS · Consultation Platform",
+      "link": "",
+      "images": [
+        { "src": "assets/hashib/projects/healthtech.jpg", "width": 1160, "height": 1040, "alt": "Health-tech platform project image." }
+      ]
+    }
+  ]
+}

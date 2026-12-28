@@ -1,0 +1,652 @@
+{
+ "base": "http://localhost:4323",
+ "pages": {
+  "home-2000": {
+   "errors": [],
+   "title": "Hashib — Product Designer"
+  },
+  "home-1440": {
+   "errors": [],
+   "title": "Hashib — Product Designer",
+   "bodyTab": null,
+   "scrollHeight": 8689,
+   "fonts": [
+    "Inter 100 900",
+    "Inter 100 900"
+   ],
+   "images": [
+    {
+     "src": "/assets/hashib/avatar.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hero/send.svg?v=3",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-1.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-2.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/display/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-1.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-2.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": false
+    }
+   ],
+   "tocRows": 5,
+   "projects": [
+    "machinery-crm",
+    "foodpanda-ai",
+    "framewave",
+    "healthtech"
+   ],
+   "brokenImages": []
+  },
+  "home-1920": {
+   "errors": [],
+   "title": "Hashib — Product Designer",
+   "bodyTab": null,
+   "scrollHeight": 9502,
+   "fonts": [
+    "Inter 100 900",
+    "Inter 100 900"
+   ],
+   "images": [
+    {
+     "src": "/assets/hashib/avatar.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hero/send.svg?v=3",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-1.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-2.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/display/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-1.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-2.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": false
+    }
+   ],
+   "tocRows": 5,
+   "projects": [
+    "machinery-crm",
+    "foodpanda-ai",
+    "framewave",
+    "healthtech"
+   ],
+   "brokenImages": []
+  },
+  "home-768": {
+   "errors": [],
+   "title": "Hashib — Product Designer",
+   "bodyTab": null,
+   "scrollHeight": 5654,
+   "fonts": [
+    "Inter 100 900",
+    "Inter 100 900"
+   ],
+   "images": [
+    {
+     "src": "/assets/hashib/avatar.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hero/send.svg?v=3",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-1.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-2.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/display/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-1.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-2.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": false
+    }
+   ],
+   "tocRows": 5,
+   "projects": [
+    "machinery-crm",
+    "foodpanda-ai",
+    "framewave",
+    "healthtech"
+   ],
+   "brokenImages": []
+  },
+  "home-390": {
+   "errors": [],
+   "title": "Hashib — Product Designer",
+   "bodyTab": null,
+   "scrollHeight": 3686,
+   "fonts": [
+    "Inter 100 900",
+    "Inter 100 900"
+   ],
+   "images": [
+    {
+     "src": "/assets/hashib/avatar.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hero/send.svg?v=3",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-1.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/crm-screens-2.png",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": true
+    },
+    {
+     "src": "/assets/display/hashib/projects/machinery-crm.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-1.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/crm-screens-2.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/foodpanda-ai.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/framewave.jpg",
+     "ok": true,
+     "loaded": false
+    },
+    {
+     "src": "/assets/display/hashib/projects/healthtech.jpg",
+     "ok": true,
+     "loaded": false
+    }
+   ],
+   "tocRows": 5,
+   "projects": [
+    "machinery-crm",
+    "foodpanda-ai",
+    "framewave",
+    "healthtech"
+   ],
+   "brokenImages": []
+  },
+  "click-feed": {
+   "path": "/feed/",
+   "title": "Feed · Hashib",
+   "tab": "feed",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "feed"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-reads": {
+   "path": "/reads/",
+   "title": "Reads · Hashib",
+   "tab": "reads",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "reads"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-takes": {
+   "path": "/thoughts/",
+   "title": "Thoughts · Hashib",
+   "tab": "takes",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "takes"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-cases": {
+   "path": "/cases/",
+   "title": "Cases · Hashib",
+   "tab": "cases",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "cases"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-skills": {
+   "path": "/skills/",
+   "title": "Skills · Hashib",
+   "tab": "skills",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "skills"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-lab": {
+   "path": "/lab/",
+   "title": "Lab · Hashib",
+   "tab": "lab",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "lab"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "click-curation": {
+   "path": "/curation/",
+   "title": "Curation · Hashib",
+   "tab": "curation",
+   "panelHtml": "welcome",
+   "visiblePanel": [
+    "welcome",
+    "curation"
+   ],
+   "counts": {
+    "feedCards": 6,
+    "readRows": 0,
+    "takes": 0,
+    "caseRows": 0,
+    "skillCards": 0,
+    "labItems": 0,
+    "curationCards": 0
+   },
+   "pill": {
+    "dx": 0,
+    "dw": 0
+   }
+  },
+  "load-feed": {
+   "path": "/feed/",
+   "title": "Feed · Hashib",
+   "tab": "feed",
+   "visible": [
+    "welcome",
+    "feed"
+   ],
+   "h": 5918,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-reads": {
+   "path": "/reads/",
+   "title": "Reads · Hashib",
+   "tab": "reads",
+   "visible": [
+    "welcome",
+    "reads"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-takes": {
+   "path": "/thoughts/",
+   "title": "Thoughts · Hashib",
+   "tab": "takes",
+   "visible": [
+    "welcome",
+    "takes"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-cases": {
+   "path": "/cases/",
+   "title": "Cases · Hashib",
+   "tab": "cases",
+   "visible": [
+    "welcome",
+    "cases"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-skills": {
+   "path": "/skills/",
+   "title": "Skills · Hashib",
+   "tab": "skills",
+   "visible": [
+    "welcome",
+    "skills"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-lab": {
+   "path": "/lab/",
+   "title": "Lab · Hashib",
+   "tab": "lab",
+   "visible": [
+    "welcome",
+    "lab"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "load-curation": {
+   "path": "/curation/",
+   "title": "Curation · Hashib",
+   "tab": "curation",
+   "visible": [
+    "welcome",
+    "curation"
+   ],
+   "h": 900,
+   "brokenImages": [],
+   "errors": []
+  },
+  "tabs-errors": [],
+  "skill-archived-date-craft": {
+   "errors": [
+    "HTTP 404 http://localhost:4323/skills/date-craft/",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "title": "Not found",
+   "h": 900,
+   "brokenImages": []
+  },
+  "skill-rebuilt-dappled-light": {
+   "errors": [
+    "HTTP 404 http://localhost:4323/skills/dappled-light/",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "title": "Not found",
+   "h": 900,
+   "brokenImages": []
+  },
+  "read-essay": {
+   "errors": [
+    "HTTP 404 http://localhost:4323/reads/why-do-llms-need-browsers/",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "title": "Not found",
+   "h": 900,
+   "brokenImages": []
+  },
+  "lab-composer": {
+   "errors": [
+    "HTTP 404 http://localhost:4323/lab/composer/",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "title": "Not found",
+   "h": 900,
+   "brokenImages": []
+  }
+ },
+ "shots": []
+}

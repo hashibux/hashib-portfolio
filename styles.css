@@ -1,0 +1,1904 @@
+/* Tenor's native SVG cursor; touch devices keep their normal behavior. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  :root {
+    --site-cursor: url("assets/cursors/tenor-cursor-carbon.svg") 3 3, auto;
+    cursor: var(--site-cursor);
+  }
+
+  body * {
+    cursor: inherit;
+  }
+}
+
+/* Inter is the site's typeface (rsms.me/inter, SIL OFL) */
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/inter/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Light-Trial.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Book-Trial.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Medium-Trial.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-SemiBold-Trial.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Bold-Trial.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Light-Italic-Trial.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Italic-Trial.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Medium-Italic-Trial.otf") format("opentype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-SemiBold-Italic-Trial.otf") format("opentype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STK Bureau Serif";
+  src: url("assets/fonts/stk-bureau/STKBureauSerif-Bold-Italic-Trial.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Signifier";
+  src: url("assets/fonts/signifier/Signifier-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Signifier";
+  src: url("assets/fonts/signifier/Signifier-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #ffea75;
+  color: #000000;
+}
+
+html {
+  min-height: 100%;
+  background: #ffffff;
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background: #ffffff;
+  color: #424346;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  min-height: 100svh;
+}
+
+/* ══ Line sidebar ═════════════════════════════════════════
+   lab/LineSidebar.tsx. A ruler of sections. Each row reads two
+   numbers the component writes: --p, how near the pointer is (0
+   to 1), and --len, its line's length. The lean and the ink are
+   read off --p here. The page's own ink: like the option wheel,
+   it has no card of its own and stands on the page */
+.lsb {
+  /* Bencho's tokens. This site keeps its colours as literals rather
+     than variables, so they are defined here on the component's own
+     root, from the site's own values: --ink is the body text colour,
+     --card the white page it stands on, --font-ui the body stack,
+     and --signal the orange the site already uses for focus. */
+  --ink: #424346;
+  --card: #ffffff;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --signal: #fe9600;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--font-ui);}
+
+.lsb-list { display: flex; flex-direction: column; width: 100%; }
+
+.lsb-slot { position: relative; height: 34px; }
+
+.lsb-row {
+  --p: 0;
+  --len: 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  color: color-mix(in srgb, var(--ink, #17181a) calc(52% + var(--p) * 48%), var(--card, #f7f7f6));}
+
+.lsb-line {
+  flex: none;
+  width: var(--len);
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;}
+
+/* the words lean out with the line, a share of how far it reached */
+.lsb-num, .lsb-name { translate: calc(var(--p) * 6px) 0; }
+
+.lsb-num {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--ink, #17181a) calc(32% + var(--p) * 40%), var(--card, #f7f7f6));}
+
+.lsb-name { font-size: 16px; font-weight: 400; letter-spacing: -0.01em; }
+
+.lsb-row[data-on] .lsb-name { font-weight: 500; }
+
+.lsb-row:focus-visible { outline: 2px solid var(--signal, #2231dd); outline-offset: 4px; border-radius: 4px; }
+
+/* the fine tick between two sections, on the boundary */
+.lsb-tick {
+  position: absolute;
+  left: 0;
+  top: 28px;
+  width: 8px;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink, #17181a) 26%, var(--card, #f7f7f6));}
+
+/* ── THE RULER AS A PILL ──────────────────────────────────
+   On every screen the ruler folds into a pill fixed at the bottom
+   centre, in dark glass, naming the current section as one row of
+   the ruler, and it stays there as the page scrolls. Open, the whole
+   ruler stands in a panel above it. On the dark glass the block's two
+   colour tokens swap round: white is the ink and the glass is the
+   ground it fades into. */
+.project-toc {
+  position: fixed;
+  top: auto;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 70;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 8px;
+  height: auto !important; /* the script sizes the ruler for the old edge layout */
+  padding: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.project-toc-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(66, 67, 70, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.13px;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.project-toc-toggle:hover,
+.project-toc.is-open .project-toc-toggle { background: rgba(66, 67, 70, 0.92); }
+
+.project-toc-toggle:active { transform: scale(0.97); }
+
+.project-toc-toggle:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+/* the current section, drawn as the ruler draws it when it is out */
+.project-toc-toggle-line {
+  width: 16px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.project-toc-toggle-num {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+
+/* the dropdown: the rows, and on a wide screen with a mouse the
+   stage of shots beside them, in one pane of dark glass */
+.project-toc-panel {
+  display: flex;
+  align-items: stretch;
+  max-height: calc(100svh - 120px);
+  border-radius: 12px;
+  background: rgba(66, 67, 70, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(24, 24, 27, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0) scale(0.98);
+  transform-origin: center bottom;
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear 220ms;
+}
+
+.project-toc.is-open .project-toc-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-toc .lsb-list {
+  --ink: #ffffff;
+  --card: #424346;
+  box-sizing: border-box;
+  flex: none;
+  width: auto;
+  max-height: calc(100svh - 120px);
+  overflow-y: auto;
+  padding: 12px 20px 12px 16px;
+  /* a finger drawn down the ruler pulls the lines as a pointer does */
+  touch-action: none;
+}
+
+/* too short to show the whole ruler: let it scroll instead */
+@media (max-height: 520px) {
+  .project-toc .lsb-list { touch-action: pan-y; }
+}
+
+/* every name is read at rest in the panel, so it keeps the block's
+   own ink (52% to full) */
+.project-toc .lsb-row {
+  position: relative;
+  outline: none;
+  color: color-mix(in srgb, var(--ink) calc(52% + var(--p) * 48%), var(--card));
+}
+
+.project-toc .lsb-line { height: calc(1px + var(--p) * 1px); }
+
+/* the current section at rest: a step brighter than the rest */
+.project-toc .lsb-row[data-on] .lsb-line {
+  background: color-mix(in srgb, var(--ink) max(60%, calc(52% + var(--p) * 48%)), var(--card));
+}
+
+/* the block's spacing: a row is a tap target, and 34px is about a
+   fingertip */
+.project-toc .lsb-slot { height: 34px; }
+
+.project-toc .lsb-row { --len: 10px; }
+.project-toc .lsb-num { font-size: 11px; }
+.project-toc .lsb-name { font-size: 14px; }
+
+/* every name reads in the panel: a finger cannot hover to bring one up */
+.project-toc .lsb-num,
+.project-toc .lsb-name {
+  white-space: nowrap;
+}
+
+.project-toc .lsb-name { padding-right: 6px; }
+
+.project-toc .lsb-row:hover,
+.project-toc .lsb-row:focus-visible,
+.project-toc .lsb-row.is-hovered {
+  z-index: 2;
+}
+
+.project-toc .lsb-row:focus-visible {
+  outline: 2px solid var(--signal);
+}
+
+.project-toc-tooltip {
+  display: none !important;
+  position: absolute;
+  top: 50%;
+  /* past the longest name at full reach: line 46 + gaps 20 + number
+     14 + lean 6 + "Applied Compute" ~107 */
+  left: 212px;
+  display: flex;
+  width: 286px;
+  min-height: 174px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #424346;
+  color: #f7f7f8;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-10px, -50%, 0) scale(0.985);
+  transform-origin: left top;
+  transition:
+    opacity 160ms ease,
+    transform 220ms cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: 30ms;
+}
+
+/* ── THE STAGE ────────────────────────────────────────────
+   The panel's second column, past a hairline: the shown project's
+   shots as a carousel over its name and line. It needs a pointer
+   that can hover and room for it, so phones and narrow windows get
+   the rows alone. Its slides are stacked in place and crossfade. */
+.project-toc-stage {
+  display: none;
+}
+
+/* Shut, the column is 0 wide; open, 320px and a hairline. The panel's
+   right margin takes back the same width, so the TOC centres on the
+   rows alone: they stay put over the pill and the column unfolds to
+   their right, never sliding a row out from under the pointer. */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  .project-toc-panel {
+    overflow: hidden;
+    transition:
+      opacity 160ms ease,
+      transform 220ms cubic-bezier(0.2, 0, 0, 1),
+      margin-right 260ms cubic-bezier(0.2, 0, 0, 1),
+      visibility 0s linear 220ms;
+  }
+
+  .project-toc.is-open .project-toc-panel {
+    transition:
+      opacity 160ms ease,
+      transform 220ms cubic-bezier(0.2, 0, 0, 1),
+      margin-right 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .project-toc-panel.has-stage { margin-right: -321px; }
+
+  .project-toc-stage {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 0;
+    overflow: hidden;
+    border-left: 0 solid rgba(255, 255, 255, 0.08);
+    transition:
+      width 260ms cubic-bezier(0.2, 0, 0, 1),
+      border-left-width 0s linear 260ms;
+  }
+
+  .project-toc-panel.has-stage .project-toc-stage {
+    width: 320px;
+    border-left-width: 1px;
+    transition: width 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* the slide keeps its full width while the column unfolds, so it is
+     uncovered rather than squeezed */
+  .project-toc-slide {
+    right: auto;
+    width: 320px;
+    box-sizing: border-box;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) and (prefers-reduced-motion: reduce) {
+  .project-toc-panel,
+  .project-toc.is-open .project-toc-panel,
+  .project-toc-stage,
+  .project-toc-panel.has-stage .project-toc-stage { transition: opacity 160ms ease; }
+}
+
+.project-toc-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  color: #f7f7f8;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+}
+
+.project-toc-slide.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 180ms ease;
+}
+
+.project-toc-slide .project-toc-preview {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.project-toc-slide .project-toc-preview-image {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.project-toc-slide .project-toc-copy { padding: 0 2px 2px; }
+
+.project-toc-preview {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: transparent;
+  aspect-ratio: var(--toc-preview-ratio, 1340 / 946);
+}
+
+.project-toc-preview-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(1.006);
+  backface-visibility: hidden;
+  will-change: opacity, transform;
+  transition:
+    opacity 280ms ease,
+    transform 620ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-toc-preview-image.is-visible {
+  opacity: 0.92;
+  transform: scale(1);
+}
+
+.project-toc-preview-dots {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.project-toc-preview-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.32);
+  transition:
+    width 180ms cubic-bezier(0.2, 0, 0, 1),
+    background 180ms ease;
+}
+
+.project-toc-preview-dot.is-active {
+  width: 12px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.project-toc-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.project-toc-copy strong,
+.project-toc-copy span {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.13px;
+  line-height: 18px;
+}
+
+.project-toc-copy span {
+  color: #a1a1aa;
+}
+
+.project-toc a:hover .project-toc-tooltip,
+.project-toc a:focus-visible .project-toc-tooltip,
+.project-toc a.is-hovered .project-toc-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, -50%, 0) scale(1);
+  transition-delay: 0ms;
+}
+
+.project-section {
+  scroll-margin-top: 48px;
+}
+
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 80px 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.project-section {
+  width: min(1540px, calc(100vw - 80px));
+  margin: 0 auto 360px;
+  color: #424346;
+}
+
+.project-header {
+  --title-blur: 0px;
+  --title-opacity: 1;
+  --title-y: 0px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 32px;
+  margin-bottom: 32px;
+  padding: 0 100px;
+}
+
+.project-identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.project-logo {
+  width: 18px;
+  height: 17px;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.project-logo--applied-compute {
+  width: 32px;
+  height: 18px;
+}
+
+.project-logo--rezme {
+  width: 26px;
+  height: 20px;
+}
+
+.project-logo--fitpas {
+  width: 30px;
+  height: 24px;
+}
+
+.project-logo--lindy {
+  width: 17px;
+  height: 17px;
+}
+
+.project-logo--quadrant {
+  width: 18px;
+  height: 18px;
+}
+
+.project-logo--windmill {
+  width: 20px;
+  height: 20px;
+}
+
+.project-logo--lassocart {
+  width: 28px;
+  height: 31px;
+}
+
+.project-logo--brainbase {
+  width: 18px;
+  height: 18px;
+}
+
+.project-logo-mask {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.project-logo-mask img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.project-logo-mask--luminoah {
+  width: 19px;
+  height: 20px;
+}
+
+.project-logo-mask--luminoah img {
+  top: 0;
+  left: 3.19%;
+  width: 645.34%;
+  height: 93.33%;
+}
+
+.project-media-stack--lindy:empty {
+  display: none;
+}
+
+.project-header--animated .project-logo,
+.project-header--animated .project-logo-mask,
+.project-header--animated h2 > span,
+.project-header--animated .project-meta span {
+  opacity: var(--title-opacity);
+  filter: blur(var(--title-blur));
+  transform: translate3d(0, var(--title-y), 0);
+  transition:
+    opacity 420ms cubic-bezier(0.2, 0, 0, 1),
+    filter 520ms cubic-bezier(0.2, 0, 0, 1),
+    transform 520ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, filter, transform;
+}
+
+.project-header--animated .project-logo {
+  transition-delay: 0ms;
+}
+
+.project-header--animated h2 > span:first-child {
+  display: inline-block;
+  transition-delay: 28ms;
+}
+
+.project-header--animated h2 > span:nth-child(2) {
+  display: inline-block;
+  transition-delay: 64ms;
+}
+
+.project-header--animated .project-meta span:first-child {
+  display: inline-block;
+  transition-delay: 96ms;
+}
+
+.project-header--animated .project-meta span:nth-child(2) {
+  display: inline-block;
+  transition-delay: 124ms;
+}
+
+.project-header h2,
+.project-meta {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.48px;
+  line-height: 32px;
+}
+
+.project-header h2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-header--animated h2 {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.project-meta.project-collaboration-meta {
+  position: relative;
+  flex: 0 1 536px;
+  margin-left: 24px;
+  overflow: hidden;
+  isolation: isolate;
+  white-space: normal;
+}
+
+.project-collaboration-meta canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.project-collaboration-label {
+  position: relative;
+  z-index: 1;
+}
+
+.project-meta {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.muted {
+  color: #a1a1aa;
+}
+
+.project-media-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-shot {
+  --media-blur: 0px;
+  --media-opacity: 1;
+  --media-y: 0px;
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #f7f7f8;
+  aspect-ratio: 1340 / 946;
+}
+
+.project-shot::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background:
+    linear-gradient(
+      100deg,
+      rgba(247, 247, 248, 0) 24%,
+      rgba(255, 255, 255, 0.72) 42%,
+      rgba(247, 247, 248, 0) 60%
+    ),
+    linear-gradient(135deg, #f1f1f3 0%, #fafafa 52%, #ececef 100%);
+  background-size: 220% 100%, 100% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  transition: opacity 220ms ease;
+}
+
+.project-shot.is-loading::before {
+  opacity: 1;
+  animation: project-shot-skeleton 1200ms ease-in-out infinite;
+}
+
+.project-shot.is-loading img {
+  opacity: 0;
+}
+
+.project-shot.is-loaded img {
+  animation: project-shot-image-in 260ms ease both;
+}
+
+.project-shot--hero {
+  aspect-ratio: 1340 / 1040;
+}
+
+.project-shot--applied-compute-hero {
+  aspect-ratio: 1340 / 1040;
+}
+
+.project-shot--rezme-hero {
+  aspect-ratio: 1340 / 894;
+}
+
+.project-shot--fitpas-hero {
+  aspect-ratio: 1340 / 894;
+}
+
+.project-shot--applied-compute-wide {
+  aspect-ratio: 1340 / 946;
+}
+
+.project-shot--applied-compute-paired {
+  aspect-ratio: 664 / 650;
+}
+
+.project-shot--luminoah-hero {
+  aspect-ratio: 1340 / 894;
+}
+
+.project-shot--lassocart-hero {
+  aspect-ratio: 1340 / 1040;
+}
+
+.project-shot--brainbase-hero {
+  aspect-ratio: 1340 / 1040;
+}
+
+.project-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.project-shot--paired {
+  aspect-ratio: 664 / 650;
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-shot--animated img {
+  opacity: var(--media-opacity);
+  filter: blur(var(--media-blur));
+  transform: translate3d(0, var(--media-y), 0) scale(var(--media-scale, 1));
+  transition:
+    opacity 520ms cubic-bezier(0.2, 0, 0, 1),
+    filter 620ms cubic-bezier(0.2, 0, 0, 1),
+    transform 680ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: opacity, filter, transform;
+}
+
+@keyframes project-shot-skeleton {
+  0% {
+    background-position: 180% 0, 0 0;
+  }
+
+  100% {
+    background-position: -80% 0, 0 0;
+  }
+}
+
+@keyframes project-shot-image-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--media-opacity, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-shot.is-loading::before {
+    animation: none;
+  }
+
+  .project-shot.is-loaded img {
+    animation: none;
+  }
+}
+
+.project-like-button {
+  position: absolute;
+  left: clamp(12px, 1.8vw, 24px);
+  bottom: clamp(12px, 1.8vw, 24px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 46px;
+  height: 32px;
+  padding: 6px 8px;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  color: #606164;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 20px;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  cursor: var(--site-cursor, pointer);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    background 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.project-shot:hover .project-like-button,
+.project-shot:focus-within .project-like-button {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.project-like-button:hover,
+.project-like-button:focus-visible {
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 3px 8px rgba(0, 0, 0, 0.08);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.project-like-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.project-like-button.is-liked {
+  color: #606164;
+}
+
+.project-like-button.is-saving {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+.project-like-heart {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: url("assets/icons/like-heart-default.svg") center / 18px 18px no-repeat;
+  flex: 0 0 auto;
+  transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-like-button.is-liked .project-like-heart {
+  background-image: url("assets/icons/like-heart-liked.svg");
+  transform: scale(1.04);
+}
+
+.project-like-button.is-popping .project-like-heart {
+  animation: project-like-heart-pop 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-like-count {
+  display: block;
+  min-width: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-like-button.is-popping .project-like-count {
+  animation: project-like-count-pop 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@keyframes project-like-heart-pop {
+  0% {
+    transform: scale(0.82);
+  }
+
+  58% {
+    transform: scale(1.18);
+  }
+
+  100% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes project-like-count-pop {
+  0% {
+    opacity: 0.54;
+    transform: translateY(3px) scale(0.92);
+  }
+
+  64% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-links {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: transparent;
+  color: #848690;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hero-link-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+}
+
+.hero-links a:hover,
+.hero-links a:focus-visible {
+  background: rgba(66, 67, 70, 0.06);
+  color: #424346;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Book a call: the dark glass pill, at the end of the row of contact icons. */
+.hero-links .hero-call-button {
+  width: auto;
+  height: 28px;
+  margin-left: 4px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgba(66, 67, 70, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.hero-links .hero-call-button:hover,
+.hero-links .hero-call-button:focus-visible {
+  background: rgba(66, 67, 70, 0.88);
+  color: #fff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.hero-text {
+  position: relative;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 36px);
+  /* Figma sits the block 128px left of center. */
+  transform: translateX(calc(-50% - min(128px, 8vw)));
+}
+
+.hero-intro {
+  margin: 0;
+  color: #242528;
+  font-family: "Signifier", Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 7vw, 100px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  /* Chrome drops ligatures under letter-spacing; Figma keeps the "ffi" one. */
+  font-feature-settings: "liga" 1;
+  text-align: left;
+}
+
+.hero-intro-line {
+  display: block;
+}
+
+.hero-intro em {
+  /* 6px extra gap after "of" at the 100px design size. */
+  margin-right: 0.06em;
+  font-style: italic;
+}
+
+.hero-now-playing {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  display: block;
+  width: 150px;
+  height: 150px;
+}
+
+.hero-now-playing[hidden] {
+  display: none;
+}
+
+.hero-now-playing-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  outline: none;
+}
+
+.hero-now-playing-disc {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  rotate: -37.64deg;
+  /* now-playing.js spins it with the Web Animations API; keep it on its own layer. */
+  will-change: transform;
+  backface-visibility: hidden;
+  transition: scale 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The spindle hole: 68px in the 150px disc. */
+.hero-now-playing-disc::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45.33%;
+  height: 45.33%;
+  border-radius: 999px;
+  background: #ffffff;
+  transform: translate(-50%, -50%);
+}
+
+.hero-now-playing-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-now-playing:hover .hero-now-playing-disc,
+.hero-now-playing:has(:focus-visible) .hero-now-playing-disc {
+  scale: 1.04;
+}
+
+/* Previous and Next, sitting in the 68px spindle hole. They don't
+   turn with the disc, and only show while the pointer or focus is on it. */
+.hero-now-playing-controls {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 45.33%;
+  height: 45.33%;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 160ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-now-playing:hover .hero-now-playing-controls,
+.hero-now-playing:has(:focus-visible) .hero-now-playing-controls {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.hero-now-playing-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #424346;
+  cursor: pointer;
+  transition: scale 160ms ease, color 160ms ease;
+}
+
+.hero-now-playing-button svg {
+  width: 11px;
+  height: 11px;
+  fill: currentColor;
+}
+
+.hero-now-playing-button:hover {
+  color: #000000;
+  scale: 1.12;
+}
+
+.hero-now-playing-button:active {
+  scale: 0.94;
+}
+
+.hero-now-playing-button:focus-visible {
+  outline: 1.5px solid #424346;
+  outline-offset: 1px;
+}
+
+/* The song's name, read along the ring over the cover; it sits inside
+   the disc so it turns with it. The tooltip
+   element stays for screen readers only. */
+.hero-now-playing-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-now-playing-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.hero-now-playing-ring text {
+  fill: #ffffff;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(0, 0, 0, 0.55);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+
+.hero-now-playing-ring .is-muted {
+  fill: rgba(255, 255, 255, 0.72);
+}
+
+.hero-now-playing:hover .hero-now-playing-ring,
+.hero-now-playing:has(:focus-visible) .hero-now-playing-ring {
+  opacity: 1;
+}
+
+.hero-calendar {
+  /* A square card under the disc showing the latest weeks. On hover or
+     focus it widens leftwards to the whole year at the same height. */
+  --card-size: 150px;
+  --card-pad: 12px;
+  --card-inner: calc(var(--card-size) - 2 * var(--card-pad));
+  --calendar-width: 714px;
+  position: absolute;
+  top: calc(24px + 150px + 16px);
+  right: 24px;
+  z-index: 1; /* under the disc's label, which drops over it */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--card-size);
+  max-width: calc(100vw - 48px);
+  height: var(--card-size);
+  padding: var(--card-pad);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 8px 24px -6px rgba(0, 0, 0, 0.08);
+  color: #6e7781;
+  transition:
+    width 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.hero-now-playing[hidden] ~ .hero-calendar {
+  top: 24px;
+}
+
+.hero-calendar:has(.github-calendar-scroll:focus-visible) {
+  outline: 2px solid #fe9600;
+  outline-offset: 2px;
+}
+
+.hero-calendar:hover,
+.hero-calendar:focus-within {
+  width: calc(var(--calendar-width) + 2 * var(--card-pad));
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.04),
+    0 16px 40px -8px rgba(0, 0, 0, 0.14);
+}
+
+.github-calendar-root {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  color: #777777;
+  font-size: 11px;
+}
+
+.github-calendar-scroll {
+  width: 100%;
+  overflow: hidden;
+  outline: none;
+}
+
+.github-calendar-native {
+  --calendar-gap: 3px;
+  /* Where today's week ends, so the closed card can line it up with its right edge. */
+  --calendar-cell: calc((var(--calendar-width) - 28px - (var(--calendar-weeks) - 1) * var(--calendar-gap)) / var(--calendar-weeks));
+  --calendar-today-right: calc(28px + var(--calendar-today-week) * (var(--calendar-cell) + var(--calendar-gap)) - var(--calendar-gap));
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: 18px auto;
+  width: var(--calendar-width);
+  transform: translateX(min(0px, calc(var(--card-inner) - var(--calendar-today-right))));
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-calendar:hover .github-calendar-native,
+.hero-calendar:focus-within .github-calendar-native {
+  transform: none;
+}
+
+.github-calendar-native-grid,
+.github-calendar-months {
+  display: grid;
+  grid-template-columns: repeat(var(--calendar-weeks), minmax(0, 1fr));
+  gap: var(--calendar-gap);
+  grid-column: 2;
+}
+
+.github-calendar-months {
+  grid-row: 1;
+  line-height: 14px;
+}
+
+.github-calendar-month {
+  white-space: nowrap;
+}
+
+.github-calendar-days {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  display: grid;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: var(--calendar-gap);
+  align-items: center;
+  padding-right: 8px;
+  text-align: right;
+}
+
+.github-calendar-native-grid {
+  grid-row: 2;
+  grid-template-rows: repeat(7, auto);
+}
+
+.github-calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: #ebedf0;
+  color: #514b0f;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 6px;
+  line-height: 1;
+}
+
+.github-calendar-day--level-1 { background: #ffee4a; }
+.github-calendar-day--level-2 { background: #ffc501; }
+.github-calendar-day--level-3 { background: #fe9600; }
+.github-calendar-day--level-4 { background: #03001c; color: #ffffff; }
+
+.github-calendar-native-grid .github-calendar-day:focus-visible {
+  outline: 1px solid #03001c;
+  outline-offset: 1px;
+}
+
+.github-calendar-tooltip {
+  position: fixed;
+  z-index: 50;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 10px;
+  line-height: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.github-calendar-tooltip::after {
+  position: absolute;
+  bottom: -3px;
+  left: var(--tooltip-arrow-x);
+  width: 6px;
+  height: 6px;
+  background: inherit;
+  content: "";
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.github-calendar-tooltip--below::after {
+  top: -3px;
+  bottom: auto;
+}
+
+.github-calendar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+.github-calendar-total {
+  flex: none;
+  color: #424346;
+}
+
+.github-calendar-legend {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.hero-calendar:hover .github-calendar-legend,
+.hero-calendar:focus-within .github-calendar-legend {
+  opacity: 1;
+  transition-delay: 220ms;
+}
+
+.github-calendar-legend > :first-child { margin-right: 4px; }
+.github-calendar-legend > :last-child { margin-left: 4px; }
+
+.github-calendar-legend .github-calendar-day {
+  width: 10px;
+  flex: 0 0 10px;
+}
+
+.github-calendar-fallback {
+  display: inline-flex;
+  margin: 0;
+  color: #777777;
+  font-size: 12px;
+  line-height: 16px;
+  text-decoration: none;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.12em;
+  color: #424346;
+  outline: none;
+}
+
+.text-link-label {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #b8b8b8;
+  text-decoration-thickness: 6%;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 160ms ease, text-decoration-style 160ms ease;
+}
+
+.text-link-corner {
+  display: inline-block;
+  color: #424446;
+  line-height: 1;
+}
+
+.text-link:hover .text-link-label,
+.text-link:focus-visible .text-link-label {
+  text-decoration-style: solid;
+  text-decoration-color: #424346;
+}
+
+@media (max-width: 760px) {
+  .hero-links {
+    top: 18px;
+    left: 18px;
+    gap: 6px;
+  }
+
+
+  .hero-text {
+    left: 18px;
+    width: auto;
+    max-width: calc(100% - 36px);
+    transform: none;
+  }
+
+  .hero-intro {
+    font-size: 9vw;
+  }
+
+
+
+  .hero-now-playing {
+    top: 18px;
+    right: 18px;
+    width: 96px;
+    height: 96px;
+  }
+
+  .hero-calendar {
+    top: calc(18px + 96px + 12px);
+    right: 18px;
+    max-width: calc(100vw - 36px);
+  }
+
+  /* Without the disc, stay under the row of icons and Book a call. */
+  .hero-now-playing[hidden] ~ .hero-calendar {
+    top: calc(18px + 28px + 12px);
+  }
+
+  /* A phone can't fit the year, so the open card scrolls it, and grows
+     to fit the scrollbar where it doesn't overlay (a narrow desktop window). */
+  .hero-calendar:hover,
+  .hero-calendar:focus-within {
+    height: auto;
+    min-height: var(--card-size);
+  }
+
+  .hero-calendar:hover .github-calendar-scroll,
+  .hero-calendar:focus-within .github-calendar-scroll {
+    overflow-x: auto;
+  }
+
+  }
+}
+
+@media (max-width: 1180px) {
+  .project-section {
+    width: calc(100vw - 48px);
+  }
+
+  .project-header {
+    height: auto;
+    align-items: flex-start;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .project-section {
+    width: calc(100vw - 24px);
+    margin-bottom: 216px;
+  }
+
+  .project-header {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .project-header h2,
+  .project-meta {
+    font-size: 18px;
+    letter-spacing: -0.36px;
+    line-height: 24px;
+  }
+
+  .project-header h2 {
+    white-space: normal;
+  }
+
+  .project-meta {
+    padding-left: 28px;
+    text-align: left;
+  }
+
+  .project-meta.project-collaboration-meta {
+    flex: none;
+    width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
+  }
+
+  .project-media-stack {
+    gap: 12px;
+  }
+
+  .project-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .project-shot {
+    border-radius: 16px;
+  }
+
+}
+
+@media (hover: none) {
+  .project-like-button {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+
+  .project-toc-line,
+  .project-toc-tooltip,
+  .project-like-button,
+  .project-like-heart {
+    transition: none;
+  }
+
+  .project-header--animated .project-logo,
+  .project-header--animated .project-logo-mask,
+  .project-header--animated h2 span,
+  .project-header--animated .project-meta span {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .project-shot--animated img {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
+
+  .project-like-button.is-popping .project-like-heart,
+  .project-like-button.is-popping .project-like-count {
+    animation: none;
+  }
+
+}
+
+/* Touch screens have no hover and the 96px disc's hole is too small for the
+   buttons, so there a tap on the disc plays and stops instead. */
+@media (hover: none) {
+  .hero-now-playing-controls {
+    display: none;
+  }
+}
+
+/* Reads: moving between the list and an essay is one soft crossfade,
+   the new page rising a few pixels instead of a hard cut */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 160ms cubic-bezier(0.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* right-click menu (app.js on the home page, site-menu.js elsewhere):
+   same dark glass as the TOC panel */
+.site-menu {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(66, 67, 70, 0.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 42px rgba(24, 24, 27, 0.2);
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: -0.13px;
+}
+.site-menu[hidden] { display: none; }
+.site-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.site-menu-item:hover,
+.site-menu-item:focus-visible { background: rgba(255, 255, 255, 0.1); outline: none; }
+.site-menu-item.is-soon { color: rgba(255, 255, 255, 0.4); cursor: default; }
+.site-menu-item.is-soon:hover { background: none; }
+.site-menu-item em { font-style: normal; font-size: 11px; }
+.site-menu-item > span { opacity: 0.6; }
+.site-menu-item.is-active { background: rgba(255, 255, 255, 0.1); }
+
+/* ── Likes on Skills, Lab and Reads (likes.js) ─────────────
+   A quiet pill: heart and count, the Lab "See more" chip's border.
+   The heart fills pink once liked; it pops like the feed's. */
+.content-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px 0 7px;
+  border: 1px solid #ececee;
+  border-radius: 999px;
+  background: #fff;
+  color: #606164;
+  font: inherit;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  line-height: 1;
+  cursor: var(--site-cursor, pointer);
+  transition: border-color 160ms ease, color 160ms ease, scale 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+.content-like:hover { border-color: #d4d4d8; color: #242528; }
+.content-like:focus-visible { outline: 2px solid #242528; outline-offset: 2px; }
+.content-like:active { scale: 0.95; }
+.content-like-heart {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  background: url("assets/icons/like-heart-default.svg") center / 15px 15px no-repeat;
+}
+.content-like.is-liked .content-like-heart { background-image: url("assets/icons/like-heart-liked.svg"); }
+.content-like-count { min-width: 7px; font-variant-numeric: tabular-nums; }
+.content-like.is-popping .content-like-heart { animation: project-like-heart-pop 260ms cubic-bezier(0.2, 0, 0, 1); }
+.content-like.is-popping .content-like-count { animation: project-like-count-pop 240ms cubic-bezier(0.2, 0, 0, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .content-like { transition: none; }
+  .content-like.is-popping .content-like-heart,
+  .content-like.is-popping .content-like-count { animation: none; }
+}
+
+/* list cards: the card stays one link, the like sits on top of it */
+.like-host { position: relative; display: grid; }
+.like-host > .content-like { position: absolute; z-index: 1; }
+.reads-panel .like-host > .row { padding-right: 76px; }
+.reads-panel .like-host > .content-like { top: 50%; right: 14px; translate: 0 -50%; }
+.skills-panel .like-host > .skill-card { height: 100%; box-sizing: border-box; }
+/* under the text, lined up with it: the card keeps room at its foot */
+.skills-panel .like-host > .skill-card { padding-bottom: 46px; }
+.skills-panel .like-host > .content-like { top: auto; right: auto; left: 12px; bottom: 12px; translate: none; }
+/* Lab list: beside "See more" */
+.lab-actions { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.lab-actions .lab-see-more { margin-top: 0; }
+.lab-actions .content-like { height: 24px; }
+/* detail pages: under the byline (skills), at the end of the article (reads, lab) */
+.byline-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 32px; }
+.byline-row .byline { margin: 0; }
+.detail-like { display: flex; margin: 40px 0 0; }
+
+
+/* Skills: the cover video floating beside the cursor while a card is hovered */
+.skill-pip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: min(540px, 42vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f6f6f7;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 24px -6px rgba(0, 0, 0, 0.12), 0 32px 64px -16px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  scale: 0.94;
+  will-change: transform, opacity;
+  transition: opacity 160ms ease, scale 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+.skill-pip.is-on { opacity: 1; scale: 1; }
+.skill-pip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .skill-pip { scale: none; transition: opacity 120ms ease; } }
+@media (hover: none), (pointer: coarse) { .skill-pip { display: none; } }
