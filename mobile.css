@@ -1,0 +1,120 @@
+/* Mobile layer + smooth-scroll polish. Loaded last (after theme.css) on
+   every page. Desktop layout/typography/spacing are untouched except the
+   top block, which only smooths scrolling. Touch devices keep native
+   momentum scrolling — smooth-scroll.js only eases mouse-wheel input on
+   fine pointers; here we fix overflow, tap targets and safe areas. */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-theme="dark"] {
+  background: #101112;
+}
+
+body {
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+img, video, svg {
+  max-width: 100%;
+}
+
+/* nested scrollers (tab bar, TOC list, code) scroll smoothly, no chaining */
+.site-tabs, .project-toc-panel, pre, .github-calendar-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ── phones & small tablets ───────────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* tab bar: one horizontally scrollable row instead of a clipped one */
+  .site-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 12px calc(16px + env(safe-area-inset-left)) 8px calc(16px + env(safe-area-inset-right));
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+    scroll-margin-top: 64px; /* sit below the fixed theme toggle */
+  }
+  .site-tabs::-webkit-scrollbar { display: none; }
+  .site-tabs a, .site-tabs .is-soon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  /* hero: content-height instead of a full screen + dead space */
+  .home-hero {
+    min-height: 0;
+    padding: calc(56px + env(safe-area-inset-top)) 0 32px;
+  }
+  .hero-cta { min-height: 44px; padding-inline: 18px; }
+  .hero-icon { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+  .hero-bio { font-size: 17px; line-height: 1.65; }
+
+  /* sections: tighter rhythm, keep the 12px page gutter */
+  .project-section { margin-bottom: 104px; }
+  .project-shot { border-radius: 16px; }
+  .project-like-button { height: 40px; min-width: 52px; }
+  .content-like { min-height: 36px; }
+
+  /* TOC pill + ruler rows: finger-sized, clear of the home indicator */
+  .project-toc { bottom: calc(14px + env(safe-area-inset-bottom)); max-width: calc(100vw - 24px); }
+  .project-toc-toggle { min-height: 44px; }
+  .lsb-slot { height: 44px; }
+  .lsb-row { height: 44px; }
+  .lsb-tick { top: 38px; }
+
+  /* theme toggle: 44px target, clear of the notch, always visible */
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    top: calc(10px + env(safe-area-inset-top));
+    right: calc(10px + env(safe-area-inset-right));
+    box-shadow: 0 0 0 1px rgba(31, 31, 31, 0.1), 0 2px 10px rgba(24, 24, 27, 0.08);
+  }
+
+  /* feed + panels */
+  .feed { padding: 16px 12px 64px; gap: 24px; }
+  .feed-filter-button { min-height: 40px; }
+  .reads-panel { padding: 16px 16px 72px; }
+  .skill-card, .take, .curation-card { min-height: 44px; }
+
+  /* detail pages: readable measure, code/tables never widen the page */
+  .case, .prose, article { max-width: 100%; padding-inline: 20px; box-sizing: border-box; }
+  pre { overflow-x: auto; max-width: 100%; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+
+  /* 16px form text stops iOS Safari auto-zooming on focus */
+  input, select, textarea { font-size: 16px; }
+
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* tablets: long project titles wrapped instead of colliding with the meta */
+@media (max-width: 1180px) {
+  .project-header { flex-wrap: wrap; row-gap: 6px; }
+  .project-header h2 { white-space: normal; }
+  .project-meta { margin-left: auto; text-align: right; }
+}
+
+@media (max-width: 380px) {
+  .hero-name { font-size: 34px; }
+  .project-section { margin-bottom: 80px; }
+}

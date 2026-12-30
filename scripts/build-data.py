@@ -108,7 +108,7 @@ for s in skills:
     title = html.escape(f'{slug} · Skills')
     desc = html.escape(s["sub"], quote=True)
     head = (
-        '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
         f'<title>{title}</title><meta name="description" content="{desc}">'
         f'<meta property="og:title" content="{html.escape(slug + " — an agent skill by Hashib", quote=True)}">'
         f'<meta property="og:description" content="{desc}">'
@@ -117,7 +117,7 @@ for s in skills:
         '<link rel="stylesheet" href="../../styles.css">'
         '<link rel="stylesheet" href="../../reads/reads.css?v=975229d0">'
         '<link rel="stylesheet" href="../../cases/cases.css?v=975229d0">'
-        '<link rel="stylesheet" href="../skills.css?v=975229d0"></head>'
+        '<link rel="stylesheet" href="../skills.css?v=975229d0"><link rel="stylesheet" href="../../theme.css?v=1"><link rel="stylesheet" href="../../mobile.css?v=1"></head>'
     )
     inst = install_block.replace("date-craft", slug)
     files = ", ".join(f'<a href="{html.escape(f["href"])}" download>{html.escape(f["name"])}</a>' for f in s["files"])
@@ -153,7 +153,7 @@ for s in skills:
 
 # ── essay pages (reads + lab) ────────────────────────────────────────────
 ESSAY_HEAD = (
-    '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    '<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">'
     "<title>{title}</title><meta name=\"description\" content=\"{desc}\">"
     "<meta property=\"og:title\" content=\"{title}\"><meta property=\"og:description\" content=\"{desc}\">"
     '<meta property="og:image" content="https://itsbatu.com/{image}">'
@@ -161,11 +161,11 @@ ESSAY_HEAD = (
     '{preload}'
     '<script>try{var t=localStorage.getItem(\'theme\');document.documentElement.dataset.theme=t||(matchMedia(\'(prefers-color-scheme: dark)\').matches?\'dark\':\'light\');}catch(e){document.documentElement.dataset.theme=matchMedia(\'(prefers-color-scheme: dark)\').matches?\'dark\':\'light\';}</script><link rel="stylesheet" href="{prefix}styles.css">'
     '<link rel="stylesheet" href="{prefix}reads/reads.css?v=975229d0">'
-    '<link rel="stylesheet" href="{prefix}cases/cases.css?v=975229d0"><link rel="stylesheet" href="{prefix}theme.css?v=1">{extra_css}</head>'
+    '<link rel="stylesheet" href="{prefix}cases/cases.css?v=975229d0"><link rel="stylesheet" href="{prefix}theme.css?v=1"><link rel="stylesheet" href="{prefix}mobile.css?v=1">{extra_css}</head>'
 )
 ESSAY_TAIL = (
     '<script src="/site-menu.js?v=b58b7363" defer></script>'
-    '<script src="/theme.js?v=1" defer></script><script src="/likes.js?v=1" defer></script></body></html>'
+    '<script src="/theme.js?v=1" defer></script><script src="/smooth-scroll.js?v=1" defer></script><script src="/likes.js?v=1" defer></script></body></html>'
 )
 for r in reads:
     slug = r["slug"]

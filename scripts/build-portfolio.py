@@ -154,5 +154,15 @@ if 'src="theme.js' not in shell:
     shell = shell.replace('<script src="likes.js?v=1"></script>',
                           '<script src="theme.js?v=1" defer></script><script src="likes.js?v=1"></script>', 1)
 
+# ── mobile + smooth scroll (mobile.css / smooth-scroll.js, loaded last) ──
+shell = shell.replace('content="width=device-width, initial-scale=1.0"',
+                      'content="width=device-width, initial-scale=1.0, viewport-fit=cover"', 1)
+if 'href="mobile.css' not in shell:
+    shell = shell.replace('<link rel="stylesheet" href="theme.css?v=1" />',
+                          '<link rel="stylesheet" href="theme.css?v=1" />\n    <link rel="stylesheet" href="mobile.css?v=1" />', 1)
+if 'src="smooth-scroll.js' not in shell:
+    shell = shell.replace('<script src="theme.js?v=1" defer></script>',
+                          '<script src="theme.js?v=1" defer></script><script src="smooth-scroll.js?v=1" defer></script>', 1)
+
 open(os.path.join(C, "shell.html"), "w", encoding="utf-8").write(shell)
 print(f"shell rebuilt: {len(profile['projects'])} projects; shots.js: {sum(len(p['images']) for p in profile['projects'])} shots")
